@@ -29,7 +29,8 @@ function getWSS(port: number) {
       });
   });
 
-  const server = app.listen(port, () => {
+  // Loopback only: the mock has no authentication, so keep it off the network.
+  const server = app.listen(port, "127.0.0.1", () => {
     console.log(`Mock server is running!`);
     console.log(`Visit http://localhost:${port} for frontend console.`);
   });
